@@ -270,9 +270,9 @@ writing new copy, so the store, the app and the site keep saying the same thing.
 | Field | Value |
 |---|---|
 | Package name | `no.qravn.android` |
-| Privacy policy | <https://qravn.isainative.dev/privacy> |
+| Privacy policy | <https://qravn.salnikov.no/privacy> |
 | Support email | `salnikov@gmail.com` |
-| Website | <https://qravn.isainative.dev> |
+| Website | <https://qravn.salnikov.no> |
 | Data collected | None. Declare "No data collected" in Data safety. |
 
 The privacy policy is a standalone document at `apps/web/public/privacy.html`,

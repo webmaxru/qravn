@@ -1,6 +1,6 @@
 # QRavn for the web
 
-The progressive web application at <https://qravn.isainative.dev>. It is the
+The progressive web application at <https://qravn.salnikov.no>. It is the
 same engine as the iOS and Android clients — the Rust core in [`core/`](../../core)
 compiled to WebAssembly — behind a React surface.
 

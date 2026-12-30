@@ -1,6 +1,6 @@
 import { chromium, webkit } from '@playwright/test';
 
-const BASE = process.env.PROD_URL ?? 'https://qravn.isainative.dev';
+const BASE = process.env.PROD_URL ?? 'https://qravn.salnikov.no';
 const results = [];
 let failed = 0;
 

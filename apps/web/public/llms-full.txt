@@ -2,9 +2,9 @@
 
 > Every check QRavn runs, and every verdict it can reach, written out. This file exists because the app is client-rendered: the 49 checks below are the substance of the product, and an agent that does not execute JavaScript would otherwise see an empty page. Generated from contracts/v1/finding-codes.json and localization/en.json, so it says what the engine actually does.
 
-Source: https://qravn.isainative.dev/
-Short version: https://qravn.isainative.dev/llms.txt
-Privacy policy: https://qravn.isainative.dev/privacy
+Source: https://qravn.salnikov.no/
+Short version: https://qravn.salnikov.no/llms.txt
+Privacy policy: https://qravn.salnikov.no/privacy
 
 ## What QRavn is
 
@@ -121,8 +121,8 @@ to be read as reassurance.
 
 ## Handing a link to QRavn
 
-    https://qravn.isainative.dev/#url=<percent-encoded link>   preferred
-    https://qravn.isainative.dev/?url=<percent-encoded link>
+    https://qravn.salnikov.no/#url=<percent-encoded link>   preferred
+    https://qravn.salnikov.no/?url=<percent-encoded link>
 
 A fragment is never sent to any server; a query string reaches ours and can
 appear in hosting access logs. Both produce the same assessment. The value

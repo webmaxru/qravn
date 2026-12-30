@@ -68,7 +68,7 @@ param maxReplicas int = 3
 @minValue(1)
 param concurrentRequests int = 20
 
-@description('Optional custom HTTPS hostname for the web frontend, for example qravn.isainative.dev. Empty means no custom web hostname is configured.')
+@description('Optional custom HTTPS hostname for the web frontend, for example qravn.salnikov.no. Empty means no custom web hostname is configured.')
 param webCustomHostname string = ''
 
 @description('Optional custom HTTPS hostname for the resolver API, for example qravn-api.isainative.dev. Empty means no custom API hostname is configured. Binding is completed by the provisioning script after DNS exists.')

@@ -12,7 +12,7 @@ this table, so nothing here is a number someone typed and stopped re-checking.
 |---|---|---|
 | Product name | 256 | 26 / 28 characters |
 | Short description | 1 000 | 331 / 325 characters |
-| Description | 10 000 | 5 161 / 5 066 characters |
+| Description | 10 000 | 5 158 / 5 063 characters |
 | Product features | 20 items × 200 | 20 items, longest 164 / 166 |
 | Search terms | 7 × 30, 21 words total | 7 terms, 16 / 14 words |
 | What's new in this version | 1 500 | **leave blank** — first submission |
@@ -159,7 +159,7 @@ BUILT FOR WINDOWS
 
 PRIVACY
 
-We collect no personal data. There is no account, no analytics and no history of what you checked, and the check itself never leaves your machine. Full policy: https://qravn.isainative.dev/privacy
+We collect no personal data. There is no account, no analytics and no history of what you checked, and the check itself never leaves your machine. Full policy: https://qravn.salnikov.no/privacy
 
 
 49 checks first. Then you decide.
@@ -169,7 +169,7 @@ QRavn is made in Norway, for people in Norway — and it reads an address the sa
 You don't open it alone.
 ```
 
-5161 characters.
+5158 characters.
 
 ### Product features (200 max, up to 20 items)
 
@@ -354,7 +354,7 @@ BYGD FOR WINDOWS
 
 PERSONVERN
 
-Vi samler ikke inn personopplysninger. Det finnes ingen konto, ingen analyse og ingen historikk over hva du har sjekket, og selve sjekken forlater aldri maskinen din. Hele personvernerklæringen ligger på https://qravn.isainative.dev/privacy
+Vi samler ikke inn personopplysninger. Det finnes ingen konto, ingen analyse og ingen historikk over hva du har sjekket, og selve sjekken forlater aldri maskinen din. Hele personvernerklæringen ligger på https://qravn.salnikov.no/privacy
 
 
 49 sjekker først. Så bestemmer du.
@@ -364,7 +364,7 @@ QRavn er laget i Norge, for folk i Norge – og den leser en adresse likt overal
 Du åpner den ikke alene.
 ```
 
-5066 characters.
+5063 characters.
 
 ### Product features (200 max, up to 20 items)
 
@@ -535,8 +535,8 @@ of the request and can be switched off permanently in Settings.
 | Free trial | No |
 | Contains ads | No |
 | In-app purchases | No |
-| Website | https://qravn.isainative.dev |
-| Privacy policy | https://qravn.isainative.dev/privacy |
+| Website | https://qravn.salnikov.no |
+| Privacy policy | https://qravn.salnikov.no/privacy |
 | Support contact | salnikov@gmail.com |
 | Copyright | © QRavn |
 | Developed by | QRavn |

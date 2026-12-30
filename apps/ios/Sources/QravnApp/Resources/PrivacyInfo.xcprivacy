@@ -6,7 +6,7 @@
     Every array here is empty, and that is the whole point of the product: the
     app has no networking code, no analytics, no accounts and no identifiers, so
     there is nothing to declare. This file is the machine-readable version of
-    the privacy policy at https://qravn.isainative.dev/privacy.
+    the privacy policy at https://qravn.salnikov.no/privacy.
 
     NSPrivacyAccessedAPITypes is empty because the app calls none of the
     required-reason APIs. It does not read file timestamps, disk space, system

@@ -215,7 +215,10 @@ Keep these in mind; each one turns "free at idle" into "billed at idle":
 
 Target hostnames:
 
-- Web frontend: `https://qravn.isainative.dev`
+- Web frontend: `https://qravn.salnikov.no` (canonical)
+- Web frontend, legacy: `https://qravn.isainative.dev` - still bound and serving
+  the same build, which hands browser visitors over to the canonical hostname.
+  See [Moving the web hostname](#moving-the-web-hostname).
 - Resolver API: `https://qravn-api.isainative.dev`
 
 The hostnames are configurable. Leave the parameters and repository variables
@@ -230,9 +233,17 @@ empty for a deployment with no custom domain.
 
 ### Cloudflare DNS records to create
 
-Create these records in the `isainative.dev` zone. Keep both CNAME records
-**DNS-only** (grey cloud) for Azure validation, certificate issuance, and
-managed certificate renewal.
+The records live in two zones. Keep every CNAME record **DNS-only** (grey
+cloud) for Azure validation, certificate issuance, and managed certificate
+renewal.
+
+`salnikov.no` zone - the canonical web hostname:
+
+| Type | Name | Value / target | TTL | Proxy status |
+| --- | --- | --- | --- | --- |
+| CNAME | `qravn` | `gentle-mushroom-007600b03.7.azurestaticapps.net` | Auto | DNS-only (grey cloud) |
+
+`isainative.dev` zone - the resolver API and the legacy web hostname:
 
 | Type | Name | Value / target | TTL | Proxy status |
 | --- | --- | --- | --- | --- |
@@ -241,11 +252,9 @@ managed certificate renewal.
 | TXT | `asuid.qravn-api` | `5BFCC063D1C3C26567C5CE072026BB5CE03258385AE700DF177521A0BEF0DA62` | Auto | DNS-only (TXT is never proxied) |
 | CAA | `@` | `0 issue "digicert.com"` | Auto | DNS-only (only needed if restrictive CAA records do not already allow DigiCert) |
 
-Current check on 27 July 2026: no DNS records were observed for
-`qravn.isainative.dev`, `qravn-api.isainative.dev`,
-`asuid.qravn-api.isainative.dev`, or `_dnsauth.qravn.isainative.dev`. CAA
-records were observed on `isainative.dev`, including `digicert.com`, so Azure
-Container Apps managed certificate issuance is not blocked by CAA right now.
+CAA as checked on 30 December 2026: `isainative.dev` publishes CAA records that
+include `digicert.com`, so Azure managed certificate issuance is not blocked
+there. `salnikov.no` publishes no CAA records, so any CA may issue for it.
 
 ### Why Cloudflare must be DNS-only here
 
@@ -270,15 +279,16 @@ Cloudflare documents Flexible as HTTPS from visitor to Cloudflare but HTTP from
 Cloudflare to the origin, which removes end-to-end TLS and is wrong for Azure
 origins that already serve valid HTTPS certificates. Cloudflare Universal SSL
 covers the root domain and first-level subdomains on a full setup, so it covers
-`qravn.isainative.dev` and `qravn-api.isainative.dev`. It does not cover
-deeper names such as `x.qravn.isainative.dev`, which are not used here.
+`qravn.salnikov.no`, `qravn.isainative.dev` and `qravn-api.isainative.dev`. It
+does not cover deeper names such as `x.qravn.salnikov.no`, which are not used
+here.
 
 ### Azure commands after Cloudflare DNS exists
 
 First verify DNS from a terminal:
 
 ```powershell
-Resolve-DnsName qravn.isainative.dev -Type CNAME
+Resolve-DnsName qravn.salnikov.no -Type CNAME
 Resolve-DnsName qravn-api.isainative.dev -Type CNAME
 Resolve-DnsName asuid.qravn-api.isainative.dev -Type TXT
 ```
@@ -289,7 +299,7 @@ Then bind the web domain:
 az staticwebapp hostname set `
   --name qravn-web `
   --resource-group rg-qravn `
-  --hostname qravn.isainative.dev `
+  --hostname qravn.salnikov.no `
   --validation-method cname-delegation
 ```
 
@@ -341,27 +351,27 @@ az containerapp ingress update `
 The idempotent scripts can do the same when DNS is ready:
 
 ```powershell
-./infra/provision-swa.ps1 -CustomHostname qravn.isainative.dev
+./infra/provision-swa.ps1 -CustomHostname qravn.salnikov.no
 ./infra/provision-resolver.ps1 `
-  -WebCustomHostname qravn.isainative.dev `
+  -WebCustomHostname qravn.salnikov.no `
   -ResolverCustomHostname qravn-api.isainative.dev `
-  -ResolverCorsAllowedOrigins "https://gentle-mushroom-007600b03.7.azurestaticapps.net,https://qravn.isainative.dev,http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173"
+  -ResolverCorsAllowedOrigins "https://qravn.salnikov.no,https://qravn.isainative.dev,https://gentle-mushroom-007600b03.7.azurestaticapps.net,http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173"
 ```
 
 Verify:
 
 ```powershell
-az staticwebapp hostname show `
+az staticwebapp hostname list `
   --name qravn-web `
   --resource-group rg-qravn `
-  --hostname qravn.isainative.dev
+  -o table
 
 az containerapp hostname list `
   --name qravn-resolver `
   --resource-group rg-qravn `
   -o table
 
-Invoke-WebRequest https://qravn.isainative.dev
+Invoke-WebRequest https://qravn.salnikov.no
 Invoke-WebRequest https://qravn-api.isainative.dev/healthz
 ```
 
@@ -372,12 +382,12 @@ Keep both the old and new origins working during the transition.
 1. Add the Cloudflare DNS records above with grey-cloud DNS-only status.
 2. Bind `qravn-api.isainative.dev` in Azure Container Apps and verify
    `https://qravn-api.isainative.dev/healthz`.
-3. Configure resolver CORS to allow both web origins:
+3. Configure resolver CORS to allow every web origin:
 
    ```powershell
    gh variable set RESOLVER_CORS_ALLOWED_ORIGINS `
      --repo webmaxru/qravn `
-     --body "https://gentle-mushroom-007600b03.7.azurestaticapps.net,https://qravn.isainative.dev,http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173"
+     --body "https://qravn.salnikov.no,https://qravn.isainative.dev,https://gentle-mushroom-007600b03.7.azurestaticapps.net,http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173"
    ```
 
    The live Container App can be updated immediately without widening to a
@@ -387,10 +397,10 @@ Keep both the old and new origins working during the transition.
    az containerapp update `
      --name qravn-resolver `
      --resource-group rg-qravn `
-     --set-env-vars CORS_ALLOWED_ORIGINS="https://gentle-mushroom-007600b03.7.azurestaticapps.net,https://qravn.isainative.dev,http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173"
+     --set-env-vars CORS_ALLOWED_ORIGINS="https://qravn.salnikov.no,https://qravn.isainative.dev,https://gentle-mushroom-007600b03.7.azurestaticapps.net,http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173,http://127.0.0.1:4173"
    ```
 
-4. Bind `qravn.isainative.dev` in Azure Static Web Apps and verify the site.
+4. Bind `qravn.salnikov.no` in Azure Static Web Apps and verify the site.
 5. Only after the API custom domain works over HTTPS, move the web build to it:
 
    ```powershell
@@ -406,6 +416,42 @@ Keep both the old and new origins working during the transition.
    network error.
 7. After the new web hostname is fully live, the old Static Web Apps origin can
    remain in CORS for a cooling-off period, then be removed deliberately.
+
+### Moving the web hostname
+
+On 30 December 2026 the web frontend moved from `qravn.isainative.dev` to
+`qravn.salnikov.no`. The resolver API did not move.
+
+1. `qravn` CNAME added to the `salnikov.no` zone, DNS-only, pointing at the
+   Static Web App's generated hostname.
+2. `qravn.salnikov.no` bound with `az staticwebapp hostname set` (see above).
+   `qravn.isainative.dev` stays bound alongside it. The Free plan allows two
+   custom domains, so both slots are now in use.
+3. `https://qravn.salnikov.no` added to `RESOLVER_CORS_ALLOWED_ORIGINS` and to
+   the live Container App, with `https://qravn.isainative.dev` kept.
+   `WEB_CUSTOM_HOSTNAME` set to `qravn.salnikov.no`; the resolver deploy
+   refuses to run if that origin is missing from the allowlist.
+4. Canonical links, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml` and
+   `llms*.txt` all name `qravn.salnikov.no`.
+
+The old hostname is **not** redirected at the server, and `qravn.salnikov.no`
+must not be set as the Static Web App's
+[default domain](https://learn.microsoft.com/azure/static-web-apps/custom-domain-default)
+while it is serving anyone. Either would answer `/sw.js` on the old hostname
+with a redirect, and browsers treat a redirected service worker script as a
+failed update: every earlier visitor would keep running whatever build their
+service worker had cached, indefinitely. A Cloudflare redirect rule on the old
+record has the same effect.
+
+Instead the old hostname serves the same build, so its service workers update
+as usual, and the app then moves the page across itself
+(`apps/web/src/lib/canonicalOrigin.ts`), keeping path, query and fragment. It
+stays put when offline, because the new origin has nothing cached yet, and
+inside an installed app, which would otherwise fall out of its window.
+
+Retiring `qravn.isainative.dev` later means removing its Static Web Apps
+binding, its CNAME and its CORS origin together. Copies installed from it
+would then stop updating and lose online mode, so do it deliberately.
 
 ---
 
