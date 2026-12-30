@@ -157,7 +157,7 @@ PERSONVERN
 
 Vi samler ikke inn personopplysninger. Vi kan ikke: appen har ingen mulighet til
 å sende noe. Hele personvernerklæringen ligger på
-https://qravn.isainative.dev/privacy
+https://qravn.salnikov.no/privacy
 
 
 49 sjekker først. Så bestemmer du.
@@ -301,7 +301,7 @@ BUILT FOR ANDROID
 PRIVACY
 
 We collect no personal data. We cannot: the app has no way to send anything.
-Full policy: https://qravn.isainative.dev/privacy
+Full policy: https://qravn.salnikov.no/privacy
 
 
 49 checks first. Then you decide.
@@ -352,8 +352,8 @@ any suggestion that a clear result means a destination is safe.
 | Free or paid | Free |
 | Category | Tools |
 | Email | salnikov@gmail.com |
-| Website | https://qravn.isainative.dev |
-| Privacy policy | https://qravn.isainative.dev/privacy |
+| Website | https://qravn.salnikov.no |
+| Privacy policy | https://qravn.salnikov.no/privacy |
 | Contains ads | No |
 | In-app purchases | No |
 
@@ -388,7 +388,7 @@ Expected result: **PEGI 3 / ESRB Everyone / IARC 3+**.
 
 | Question | Answer |
 |---|---|
-| Privacy policy | https://qravn.isainative.dev/privacy |
+| Privacy policy | https://qravn.salnikov.no/privacy |
 | Ads | No ads |
 | App access | All functionality available without special access. No login. |
 | Content rating | Utility; all No |

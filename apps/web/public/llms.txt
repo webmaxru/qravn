@@ -21,16 +21,16 @@ code is safe".
 
 ## Pages
 
-- [QRavn](https://qravn.isainative.dev/): The checker itself. Scan with the camera, choose a photo, or paste a link. Runs in the browser; the assessment engine is WebAssembly and needs JavaScript.
-- [Privacy policy](https://qravn.isainative.dev/privacy): What is and is not collected, in Norwegian and English. Also at /personvern.
+- [QRavn](https://qravn.salnikov.no/): The checker itself. Scan with the camera, choose a photo, or paste a link. Runs in the browser; the assessment engine is WebAssembly and needs JavaScript.
+- [Privacy policy](https://qravn.salnikov.no/privacy): What is and is not collected, in Norwegian and English. Also at /personvern.
 
 ## Checking a link without a camera
 
 QRavn accepts a link to check in its own address, so a suspicious URL can be
 handed to it directly:
 
-- `https://qravn.isainative.dev/#url=<percent-encoded link>` — preferred. A fragment is never sent to any server, so the link being checked stays in the browser.
-- `https://qravn.isainative.dev/?url=<percent-encoded link>` — same assessment, but a query string reaches the server and can appear in hosting access logs.
+- `https://qravn.salnikov.no/#url=<percent-encoded link>` — preferred. A fragment is never sent to any server, so the link being checked stays in the browser.
+- `https://qravn.salnikov.no/?url=<percent-encoded link>` — same assessment, but a query string reaches the server and can appear in hosting access logs.
 
 The value is percent-decoded and assessed exactly as written; it is never
 sanitised, because hidden characters and hostile schemes are precisely what the

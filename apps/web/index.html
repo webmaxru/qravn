@@ -16,7 +16,7 @@
 
     <!-- The app has one address. Everything else Azure serves from the same
          shell, so say plainly which URL is the real one. -->
-    <link rel="canonical" href="https://qravn.isainative.dev/" />
+    <link rel="canonical" href="https://qravn.salnikov.no/" />
     <meta name="author" content="Maxim Salnikov" />
     <meta
       name="robots"
@@ -46,8 +46,8 @@
       property="og:description"
       content="A QR code is a picture of a link. QRavn reads it and tests it for the tricks that make a scam look ordinary — a domain one letter off your bank's, a link that bounces through other sites first, characters that are invisible on screen. Runs entirely on your device."
     />
-    <meta property="og:url" content="https://qravn.isainative.dev/" />
-    <meta property="og:image" content="https://qravn.isainative.dev/og.png" />
+    <meta property="og:url" content="https://qravn.salnikov.no/" />
+    <meta property="og:image" content="https://qravn.salnikov.no/og.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -64,7 +64,7 @@
       name="twitter:description"
       content="A QR code is a picture of a link, so you cannot see where it goes. QRavn reads it and runs %CHECK_COUNT% checks for lookalike domains, hidden redirects and invisible characters — on your device, without ever visiting the link."
     />
-    <meta name="twitter:image" content="https://qravn.isainative.dev/og.png" />
+    <meta name="twitter:image" content="https://qravn.salnikov.no/og.png" />
     <meta
       name="twitter:image:alt"
       content="The QRavn mark: a single QR finder pattern with the ring left open at one corner."
@@ -129,16 +129,16 @@
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://qravn.isainative.dev/#website",
-            "url": "https://qravn.isainative.dev/",
+            "@id": "https://qravn.salnikov.no/#website",
+            "url": "https://qravn.salnikov.no/",
             "name": "QRavn",
             "description": "Checks a QR code or a link for %CHECK_COUNT% known scam patterns before you open it, entirely on your own device.",
             "inLanguage": ["nb-NO", "en"],
-            "publisher": { "@id": "https://qravn.isainative.dev/#author" }
+            "publisher": { "@id": "https://qravn.salnikov.no/#author" }
           },
           {
             "@type": "Person",
-            "@id": "https://qravn.isainative.dev/#author",
+            "@id": "https://qravn.salnikov.no/#author",
             "name": "Maxim Salnikov",
             "address": {
               "@type": "PostalAddress",
@@ -149,17 +149,17 @@
           },
           {
             "@type": ["WebApplication", "SecurityApplication"],
-            "@id": "https://qravn.isainative.dev/#app",
+            "@id": "https://qravn.salnikov.no/#app",
             "name": "QRavn",
-            "url": "https://qravn.isainative.dev/",
+            "url": "https://qravn.salnikov.no/",
             "applicationCategory": "SecurityApplication",
             "operatingSystem": "Any device with a modern web browser",
             "browserRequirements": "Requires JavaScript and WebAssembly",
             "isAccessibleForFree": true,
             "inLanguage": ["nb-NO", "en"],
-            "image": "https://qravn.isainative.dev/og.png",
-            "author": { "@id": "https://qravn.isainative.dev/#author" },
-            "isPartOf": { "@id": "https://qravn.isainative.dev/#website" },
+            "image": "https://qravn.salnikov.no/og.png",
+            "author": { "@id": "https://qravn.salnikov.no/#author" },
+            "isPartOf": { "@id": "https://qravn.salnikov.no/#website" },
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -182,7 +182,7 @@
               "description": "Append a percent-encoded link to have it checked on arrival. The fragment form is preferred because a fragment is never sent to any server.",
               "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://qravn.isainative.dev/#url={link}",
+                "urlTemplate": "https://qravn.salnikov.no/#url={link}",
                 "httpMethod": "GET",
                 "actionPlatform": [
                   "https://schema.org/DesktopWebPlatform",

@@ -2,6 +2,7 @@ import { describe, expect, it, beforeAll } from 'vitest';
 import { readFile, access } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
+import { CANONICAL_ORIGIN } from '../lib/canonicalOrigin';
 
 /**
  * Discovery metadata is the one part of the app nobody looks at. It is read by
@@ -12,7 +13,9 @@ import { join } from 'node:path';
  * So these assertions stand in for the reader we never hear from.
  */
 
-const ORIGIN = 'https://qravn.isainative.dev';
+// The origin the old hostname hands visitors over to is the one every piece of
+// discovery metadata has to name, or crawlers and the redirect would disagree.
+const ORIGIN = CANONICAL_ORIGIN;
 // Vitest runs with apps/web as the working directory.
 const webRoot = process.cwd();
 const repoRoot = join(webRoot, '..', '..');

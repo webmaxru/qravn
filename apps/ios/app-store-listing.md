@@ -243,9 +243,9 @@ no tracking. Bokmål, Nynorsk and English.
 | Primary category | Utilities |
 | Secondary category | Productivity |
 | Age rating | 4+ |
-| Privacy policy | https://qravn.isainative.dev/privacy |
-| Support URL | https://qravn.isainative.dev |
-| Marketing URL | https://qravn.isainative.dev |
+| Privacy policy | https://qravn.salnikov.no/privacy |
+| Support URL | https://qravn.salnikov.no |
+| Marketing URL | https://qravn.salnikov.no |
 | Copyright | 2026 QRavn |
 | Price | Free, no in-app purchases |
 

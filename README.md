@@ -6,7 +6,7 @@ Scan a QR code and QRavn runs **49 checks** on it before anything opens — 26 o
 
 > **Status:** early implementation. The shared core, the web surface and the redirect resolver are live. The Android application is implemented against the same core and is awaiting Play review. The iOS application is implemented and built in CI; its TestFlight pipeline is in place and waits only on an Apple developer account. The web app is additionally being submitted to the Microsoft Store as a packaged PWA.
 >
-> **Web app:** <https://qravn.isainative.dev>
+> **Web app:** <https://qravn.salnikov.no>
 >
 > **Resolver:** <https://qravn-api.isainative.dev> — used only when you explicitly ask to expand a shortened link. It scales to zero, so it costs nothing while idle.
 
@@ -249,8 +249,8 @@ be assessed without a camera — pasted from an email, or passed in from another
 tool.
 
 ```text
-https://qravn.isainative.dev/#url=https%3A%2F%2Fexample.com%2Fpath   ← preferred
-https://qravn.isainative.dev/?url=https%3A%2F%2Fexample.com%2Fpath
+https://qravn.salnikov.no/#url=https%3A%2F%2Fexample.com%2Fpath   ← preferred
+https://qravn.salnikov.no/?url=https%3A%2F%2Fexample.com%2Fpath
 ```
 
 **Prefer the fragment.** A query string is sent to the server in the request

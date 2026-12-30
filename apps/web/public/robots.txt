@@ -1,4 +1,4 @@
-# QRavn — https://qravn.isainative.dev
+# QRavn — https://qravn.salnikov.no
 #
 # Everything here is public and meant to be found. QRavn exists so that someone
 # holding a phone in front of a sticker on a parking meter can find out whether
@@ -80,7 +80,7 @@ Allow: /
 # "Disallow: /*?url=" here. Don't. Blocking the crawl stops a crawler reading
 # the canonical tag, and a URL that cannot be read can still be indexed by
 # address alone. Every one of those pages already carries
-# <link rel="canonical" href="https://qravn.isainative.dev/">, so letting them
+# <link rel="canonical" href="https://qravn.salnikov.no/">, so letting them
 # be fetched is what makes them collapse into the one real page.
 
-Sitemap: https://qravn.isainative.dev/sitemap.xml
+Sitemap: https://qravn.salnikov.no/sitemap.xml

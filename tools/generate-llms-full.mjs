@@ -74,9 +74,9 @@ export async function buildLlmsFull() {
     `> Every check QRavn runs, and every verdict it can reach, written out. This file exists because the app is client-rendered: the ${codes.length} checks below are the substance of the product, and an agent that does not execute JavaScript would otherwise see an empty page. Generated from contracts/v1/finding-codes.json and localization/en.json, so it says what the engine actually does.`,
   )
   line()
-  line('Source: https://qravn.isainative.dev/')
-  line('Short version: https://qravn.isainative.dev/llms.txt')
-  line('Privacy policy: https://qravn.isainative.dev/privacy')
+  line('Source: https://qravn.salnikov.no/')
+  line('Short version: https://qravn.salnikov.no/llms.txt')
+  line('Privacy policy: https://qravn.salnikov.no/privacy')
   line()
   line('## What QRavn is')
   line()
@@ -155,8 +155,8 @@ export async function buildLlmsFull() {
 
   line('## Handing a link to QRavn')
   line()
-  line('    https://qravn.isainative.dev/#url=<percent-encoded link>   preferred')
-  line('    https://qravn.isainative.dev/?url=<percent-encoded link>')
+  line('    https://qravn.salnikov.no/#url=<percent-encoded link>   preferred')
+  line('    https://qravn.salnikov.no/?url=<percent-encoded link>')
   line()
   line(
     'A fragment is never sent to any server; a query string reaches ours and can',
